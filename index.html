@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jollie's Food & Drinks | Authentic. Natural. Fresh.</title>
+  <style>
+    :root {
+      --maroon: #560C11;
+      --maroon-dark: #3B070A;
+      --plum: #3B1221;
+      --gold: #E0A82E;
+      --gold-light: #F4D27A;
+      --green: #1E5C2A;
+      --amber: #8B4F14;
+      --cream: #FFF8E7;
+      --parchment: #FBF0D1;
+      --white: #FFFFFF;
+      --espresso: #1E110D;
+      --muted: #5C433B;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(30, 17, 13, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--espresso);
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--maroon);
+      color: var(--white);
+      border-bottom: 3px solid var(--gold);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.2px; }
+    .brand span { color: var(--gold-light); }
+    .header-cta {
+      background: var(--green);
+      color: var(--white);
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(155deg, var(--maroon) 0%, var(--plum) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 44px 20px 58px;
+      border-bottom: 5px solid var(--gold);
+    }
+    .quality-badge {
+      display: inline-block;
+      background: #140B08;
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 2rem; line-height: 1.18; margin-bottom: 8px; }
+    .hero h1 span { color: var(--gold-light); }
+    .tagline {
+      font-style: italic;
+      color: var(--parchment);
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .trust-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    .trust-row span {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(224, 168, 46, 0.35);
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--espresso);
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 24px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      border: none;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--gold-light);
+      border: 2px solid var(--gold-light);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 34px 16px; }
+    .section-title {
+      font-size: 1.4rem;
+      color: var(--maroon);
+      margin-bottom: 5px;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    /* Filter Chips */
+    .filters {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .chip {
+      border: 1.5px solid var(--maroon);
+      background: var(--white);
+      color: var(--maroon);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--maroon); color: var(--gold-light); }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--parchment);
+      border: 1.5px solid rgba(224, 168, 46, 0.5);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-top {
+      background: var(--white);
+      padding: 16px 14px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--white);
+    }
+    .bg-maroon { background: var(--maroon); }
+    .bg-green { background: var(--green); }
+    .bg-amber { background: var(--amber); }
+    .bg-plum { background: var(--plum); }
+
+    .badge {
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { font-weight: 800; font-size: 1.02rem; color: var(--espresso); margin-bottom: 3px; }
+    .card-meta { font-size: 0.78rem; font-weight: 700; color: var(--amber); margin-bottom: 6px; }
+    .card-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; flex: 1; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(86, 12, 17, 0.12);
+    }
+    .price { font-weight: 800; color: var(--maroon); font-size: 1rem; }
+    .btn-order {
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .btn-order:hover { opacity: 0.92; }
+
+    /* Flyers Gallery */
+    .flyers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .flyer-card {
+      background: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .flyer-card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+      background: var(--parchment);
+    }
+    .flyer-caption {
+      background: var(--maroon);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Contact & Directions Card */
+    .info-card {
+      background: linear-gradient(155deg, var(--maroon) 0%, var(--plum) 100%);
+      color: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .info-card .section-title { color: var(--gold-light); }
+    .info-card p { margin: 6px 0; color: var(--parchment); font-size: 0.95rem; }
+    .info-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    footer {
+      background: var(--maroon-dark);
+      color: var(--parchment);
+      text-align: center;
+      padding: 18px;
+      font-size: 0.82rem;
+      border-top: 3px solid var(--gold);
+    }
+
+    /* Modals (Order Quantity & Lightbox) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 11, 8, 0.84);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--white);
+      border: 2px solid var(--gold);
+      padding: 22px 20px;
+      border-radius: var(--radius);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .modal-title {
+      color: var(--maroon);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .modal-unit {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--parchment);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 12px;
+      margin-bottom: 16px;
+    }
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--maroon);
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-input {
+      width: 56px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--espresso);
+      border: none;
+      background: transparent;
+      outline: none;
+    }
+    .total-box {
+      background: var(--cream);
+      border: 1.5px dashed var(--maroon);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    .total-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .total-amount { font-size: 1.45rem; font-weight: 900; color: var(--maroon); }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-wa-send {
+      display: block;
+      width: 100%;
+      background: var(--green);
+      color: var(--white);
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .btn-close {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .lightbox-box img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    /* Floating WhatsApp Button */
+    .fab-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--green);
+      color: var(--white);
+      border: 2px solid var(--gold-light);
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      z-index: 30;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">Jollie's <span>Food & Drinks</span></div>
+    <a class="header-cta" href="https://wa.me/233542191990?text=Hello%20Jollie's%20Food%20%26%20Drinks,%20I%20would%20like%20to%20place%20an%20order." target="_blank">Order Now</a>
+  </header>
+
+  <section class="hero">
+    <div class="quality-badge">★ Premium Quality ★</div>
+    <h1>Jollie's <span>Food & Drinks</span></h1>
+    <p class="tagline">“Authentic. Natural. Refreshing. Fresh.”</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#menu">View Menu & Prices</a>
+      <a class="btn-outline map-link" href="#" target="_blank">📍 Get Directions</a>
+    </div>
+    <div class="trust-row">
+      <span>100% Natural</span>
+      <span>Safe & Healthy</span>
+      <span>Fast Delivery</span>
+    </div>
+  </section>
+
+  <!-- Promotional Flyers (Now First) -->
+  <section class="container">
+    <h2 class="section-title">Promotional Flyers</h2>
+    <p class="section-sub"></p>
+    <div class="flyers">
+      <div class="flyer-card" onclick="openLightbox('food-oils-gari.jpeg', 'Jollie\'s Food — Red Oil, Coconut Oil & Gari')">
+        <img src="food-oils-gari.jpeg" alt="Jollie's Food: Red Oil, Coconut Oil & Gari" />
+        <div class="flyer-caption">Red Oil, Coconut Oil & Gari</div>
+      </div>
+      <div class="flyer-card" onclick="openLightbox('drinks-bundle.jpeg', 'Jollie\'s Drinks — Sobolo, Tiger Nut & Millet')">
+        <img src="drinks-bundle.jpeg" alt="Jollie's Drinks: Sobolo, Tiger Nut & Millet" />
+        <div class="flyer-caption">Sobolo, Tiger Nut & Millet</div>
+      </div>
+      <div class="flyer-card" onclick="openLightbox('food-sauces.jpeg', 'Jollie\'s Food — Shito & Green Pepper Sauce')">
+        <img src="food-sauces.jpeg" alt="Jollie's Food: Shito & Green Pepper Sauce" />
+        <div class="flyer-caption">Shito & Green Pepper Sauce</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Individual Products -->
+  <main class="container" id="menu">
+    <h2 class="section-title">Our Products</h2>
+    <p class="section-sub">Tap <strong>Order</strong> on any item to choose quantity, see the total, and send to WhatsApp.</p>
+
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="All">All</button>
+      <button class="chip" data-cat="Food">Food Staples</button>
+      <button class="chip" data-cat="Sauces">Sauces</button>
+      <button class="chip" data-cat="Drinks">Drinks</button>
+      <button class="chip" data-cat="Bundles">Bundles</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <section class="container">
+    <div class="info-card">
+      <h2 class="section-title">Find Us & Order</h2>
+      <p><strong>WhatsApp / Call:</strong> 054 219 1990</p>
+      <p>100% Natural • Safe & Healthy • Fast Delivery</p>
+      <div class="info-actions">
+        <a class="btn-primary" href="https://wa.me/233542191990?text=Hello%20Jollie's%20Food%20%26%20Drinks,%20I%20would%20like%20to%20order." target="_blank">Order on WhatsApp</a>
+        <a class="btn-outline map-link" href="#" target="_blank">📍 Open in Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; <span id="year"></span> Jollie's Food & Drinks. Authentic. Natural. Fresh.
+  </footer>
+
+  <a class="fab-wa" href="https://wa.me/233542191990?text=Hello%20Jollie's%20Food%20%26%20Drinks!" target="_blank">WhatsApp Us</a>
+
+  <!-- Order Quantity Modal -->
+  <div class="modal-overlay" id="orderModal" onclick="closeOrderModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-title" id="orderItemName"></div>
+      <div class="modal-unit">Unit price: <strong id="orderUnitPrice"></strong></div>
+
+      <div class="qty-control">
+        <button class="qty-btn" type="button" onclick="changeQty(-1)">−</button>
+        <input class="qty-input" id="orderQty" type="number" min="1" value="1" oninput="updateOrderTotal()" />
+        <button class="qty-btn" type="button" onclick="changeQty(1)">+</button>
+      </div>
+
+      <div class="total-box">
+        <div class="total-label">Total Price</div>
+        <div class="total-amount" id="orderTotalPrice">GHS 0.00</div>
+      </div>
+
+      <div class="modal-actions">
+        <a class="btn-wa-send" id="orderWaLink" href="#" target="_blank">Send Order to WhatsApp</a>
+        <button class="btn-close" type="button" onclick="closeOrderModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flyer Lightbox -->
+  <div class="modal-overlay" id="lightbox" onclick="closeLightbox()">
+    <div class="modal-box lightbox-box" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="" />
+      <div id="lbTitle" style="color: var(--maroon); font-weight: 700; margin-top: 8px; font-size: 0.9rem;"></div>
+      <button class="btn-close" style="margin-top: 8px; color: var(--maroon);" onclick="closeLightbox()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "233542191990";
+
+    // Paste your exact Google Maps share link inside the quotes below
+    const GOOGLE_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Jollie%27s+Food+and+Drinks+Ghana";
+
+    // Replace each `price` number below with your actual GHS price
+    const PRODUCTS = [
+      { id: 1, name: "Jollie's Red Oil", category: "Food", meta: "500ml • 100% Natural", badge: "100% Natural", color: "bg-maroon", icon: "💧", price: 35, desc: "Pure red palm oil for stews and frying." },
+      { id: 2, name: "Jollie's Coconut Oil", category: "Food", meta: "100% Natural", badge: "No Additives", color: "bg-amber", icon: "🥥", price: 45, desc: "Pure natural oil for cooking, baking, skin and hair care." },
+      { id: 3, name: "Jollie's Gari", category: "Food", meta: "100% Natural", badge: "Premium Quality", color: "bg-green", icon: "🌿", price: 30, desc: "Crisp, clean cassava gari. Ready for soaking or eating with stew or soup." },
+      { id: 4, name: "Jollie's Shito", category: "Sauces", meta: "350g • Black Pepper Sauce", badge: "Rich & Spicy", color: "bg-maroon", icon: "🌶️", price: 45, desc: "Traditional dark, rich, and spicy black pepper sauce for rice, kenkey, and more." },
+      { id: 5, name: "Jollie's Green Pepper Sauce", category: "Sauces", meta: "350g • Green Spicy Sauce", badge: "Hot & Fresh", color: "bg-green", icon: "🫑", price: 40, desc: "Vibrant, hot green chili sauce for grilled fish, banku, and everyday meals." },
+      { id: 6, name: "Jollie's Sobolo", category: "Drinks", meta: "Refreshing Hibiscus Drink", badge: "Classic & Spicy", color: "bg-plum", icon: "🌺", price: 15, desc: "Dried hibiscus leaves, ginger, cloves, negro pepper, pineapple, and star anise." },
+      { id: 7, name: "Jollie's Tiger Nut Drink", category: "Drinks", meta: "Creamy Energy Boost", badge: "100% Natural", color: "bg-amber", icon: "🥤", price: 20, desc: "Made from tiger nuts, dates, and banana." },
+      { id: 8, name: "Jollie's Millet Drink", category: "Drinks", meta: "Wholesome Grain Beverage", badge: "Nourishing Grain", color: "bg-amber", icon: "🌾", price: 20, desc: "Traditional wholesome drink, nourishing grain, energizing grain." },
+      { id: 9, name: "Oils & Gari Bundle (All 3)", category: "Bundles", meta: "Red Oil + Coconut Oil + Gari", badge: "Special Bundle", color: "bg-maroon", icon: "🛒", price: 100, desc: "Get all 3 pantry essentials at a special bundle price." },
+      { id: 10, name: "Sauces Bundle (Both)", category: "Bundles", meta: "Shito + Green Pepper Sauce", badge: "Special Bundle", color: "bg-green", icon: "🔥", price: 80, desc: "Get both 350g pepper sauces together at a special bundle price." },
+      { id: 11, name: "Refreshing Drinks Bundle", category: "Bundles", meta: "Sobolo + Tiger Nut + Millet", badge: "Drinks Bundle", color: "bg-plum", icon: "🎉", price: 50, desc: "Get a refreshing mix of all three chilled Jollie's natural drinks." }
+    ];
+
+    const grid = document.getElementById("productGrid");
+    const filters = document.getElementById("filters");
+    let selectedProduct = null;
+
+    function formatGHS(value) {
+      return `GHS ${Number(value).toFixed(2)}`;
+    }
+
+    function renderProducts(category = "All") {
+      const items = category === "All" ? PRODUCTS : PRODUCTS.filter(p => p.category === category);
+      grid.innerHTML = items.map(p => `
+        <div class="card">
+          <div class="card-top">
+            <div class="card-icon ${p.color}">${p.icon}</div>
+            <span class="badge ${p.color}">${p.badge}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="card-meta">${p.meta}</div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="card-footer">
+              <span class="price">${formatGHS(p.price)}</span>
+              <button class="btn-order" type="button" onclick="openOrderModal(${p.id})">Order</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openOrderModal(productId) {
+      selectedProduct = PRODUCTS.find(p => p.id === productId);
+      if (!selectedProduct) return;
+      document.getElementById("orderItemName").textContent = selectedProduct.name;
+      document.getElementById("orderUnitPrice").textContent = formatGHS(selectedProduct.price);
+      document.getElementById("orderQty").value = 1;
+      updateOrderTotal();
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function closeOrderModal() {
+      document.getElementById("orderModal").classList.remove("open");
+    }
+
+    function changeQty(delta) {
+      const input = document.getElementById("orderQty");
+      const next = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+      input.value = next;
+      updateOrderTotal();
+    }
+
+    function updateOrderTotal() {
+      if (!selectedProduct) return;
+      const input = document.getElementById("orderQty");
+      let qty = parseInt(input.value, 10);
+      if (isNaN(qty) || qty < 1) qty = 1;
+
+      const total = selectedProduct.price * qty;
+      document.getElementById("orderTotalPrice").textContent = formatGHS(total);
+
+      const message = `Hello Jollie's Food & Drinks, I would like to order:\n\n• Item: ${selectedProduct.name}\n• Unit Price: ${formatGHS(selectedProduct.price)}\n• Quantity: ${qty}\n• Total Price: ${formatGHS(total)}`;
+      document.getElementById("orderWaLink").href =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    filters.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("chip")) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      e.target.classList.add("active");
+      renderProducts(e.target.dataset.cat);
+    });
+
+    function openLightbox(src, title) {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lbTitle").textContent = title;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    // Apply Google Maps URL to all directions buttons
+    document.querySelectorAll(".map-link").forEach(el => { el.href = GOOGLE_MAPS_URL; });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+  </script>
+</body>
+</html>
